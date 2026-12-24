@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f8faf9;
+    color: #141918;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+}
+
+/* Slow cinematic Ken Burns zoom for hero backdrop */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(0, -1.2%, 0);
+  }
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 24s ease-in-out alternate infinite;
+  will-change: transform;
+}
+
+/* Staggered entrance animations on load */
+@keyframes fadeUpEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.enter-stagger {
+  opacity: 0;
+  animation: fadeUpEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Glass surfaces with real backdrop-filter + webkit prefix */
+.glass-dark {
+  background: rgba(0, 0, 0, 0.32);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.glass-dark-subtle {
+  background: rgba(0, 0, 0, 0.30);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.glass-light:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.hero-headline-shadow {
+  text-shadow: 0 2px 32px rgba(10, 22, 34, 0.38), 0 1px 6px rgba(10, 22, 34, 0.28);
+}
+
+.hero-copy-shadow {
+  text-shadow: 0 1px 16px rgba(10, 22, 34, 0.45), 0 1px 3px rgba(10, 22, 34, 0.32);
+}
+
+@keyframes modalPanelIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.modal-panel-in {
+  animation: modalPanelIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-ken-burns {
+    animation: none;
+  }
+  .enter-stagger {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+  .modal-panel-in {
+    animation: none;
+  }
+}
